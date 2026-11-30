@@ -1045,5 +1045,31 @@ section:has(> #approach) .bd2 ol.st p.ph { word-break: keep-all; overflow-wrap: 
 .crumb { padding: 0; background: none; border-radius: 0; }
 /* 金額と単位・時間を途中で折らない（組み立ての道具が本文の「10万円〜」「（1時間）」「30〜60分」を包む） 2026-11-25 */
 .nw { white-space: nowrap; }
+/* ===== DESIGN FINAL 2026-11-25（案を伏せた別の審査2回。採否の理由は 04_資料/DESIGN_FINAL_報告_v1.md） ===== */
+/* 1 詳しいページの緩急。後半の補助の区画（読み物・よくあるご質問・担当）は一段静かに: 上下 88→56px、見出し 28→22px・太さ500 */
+@media (min-width: 960px) {
+  .doc > .blk2:has(> .bd2 > .fq), .doc > .blk2:has(> .bd2 > .who), .doc > .blk2:has(> .bd2 > .fn:only-child) { padding-block: 56px; }
+  :is(.doc > .blk2:has(> .bd2 > .fq), .doc > .blk2:has(> .bd2 > .who), .doc > .blk2:has(> .bd2 > .fn:only-child)) > .jh2.sm .jt { font-size: var(--t4); font-weight: 500; }
+  /* 最初の区画が段落だけ（考え方・リード文）のときは、本文の列のまま 19→22px に＝そのページの考えを先に読ませる。位置は動かさない（軸を増やさない） */
+  .doc > .blk2:first-child:has(> .bd2 > .pp):not(:has(> .bd2 > :not(.pp))) > .bd2 .pp p { font-size: var(--t4); line-height: 2; letter-spacing: .05em; }
+}
+/* 2 冒頭の説明: 3文以上は1文を1段に（組み立ての道具が .sn で包む）。文の中は近く（行間1.85）、文の間は遠く（12〜14px） */
+.dh .dlead p .sn { display: block; }
+.dh .dlead p:has(> .sn) { line-height: 1.85; }
+.dh .dlead p .sn + .sn { margin-top: 12px; }
+@media (max-width: 639px) {
+  .dh .dlead { margin-top: 48px; }
+  .dh .dlead p .sn + .sn { margin-top: 14px; }
+  .p-closing-improvement .dh .dlead p + p { margin-top: 28px; }
+}
+/* 3 代表あいさつは変えない（見出しとの距離を広げる案は、2回目の採点で「差なし・隣の区画とそろわない」。帯にする案は審査が割れたので、ご判断待ち） */
+/* 4 業務の地図（PC の図だけ）: 主（内側の4つ＝太字）と従（外側の8つ＝淡い字と点）。位置と大きさは同じ */
+.smap .full .sub text { fill: var(--fg2); }
+.smap .full .sub circle { fill: var(--fg2); }
+.smap .full .core text { font-weight: 700; }
+/* 5 禁則を厳しく: 小さいかな・長音で行を始めない（「コ／ーポレート」「な／っていきます」を防ぐ） */
+main p, main dd, main dt, main li, main h1, main h2, main h3 { line-break: strict; }
+/* 6 事務所案内の「資格の確認」の長い URL: 外部の書体が読み込めないとき、幅320 で 33px はみ出していた（本番にもあった弱点）。URL は途中で折ってよい */
+.p-office .bd2 dl.rw2 dd { overflow-wrap: anywhere; }
 
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
