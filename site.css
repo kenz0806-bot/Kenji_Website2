@@ -1050,8 +1050,9 @@ section:has(> #approach) .bd2 ol.st p.ph { word-break: keep-all; overflow-wrap: 
 @media (min-width: 960px) {
   .doc > .blk2:has(> .bd2 > .fq), .doc > .blk2:has(> .bd2 > .who), .doc > .blk2:has(> .bd2 > .fn:only-child) { padding-block: 56px; }
   :is(.doc > .blk2:has(> .bd2 > .fq), .doc > .blk2:has(> .bd2 > .who), .doc > .blk2:has(> .bd2 > .fn:only-child)) > .jh2.sm .jt { font-size: var(--t4); font-weight: 500; }
-  /* 最初の区画が段落だけ（考え方・リード文）のときは、本文の列のまま 19→22px に＝そのページの考えを先に読ませる。位置は動かさない（軸を増やさない） */
-  .doc > .blk2:first-child:has(> .bd2 > .pp):not(:has(> .bd2 > :not(.pp))) > .bd2 .pp p { font-size: var(--t4); line-height: 2; letter-spacing: .05em; }
+  /* 最初の区画が「考え方」（印 thk。業務の詳しいページだけ）で、段落だけのときは、本文の列のまま 19→22px に＝そのページの考えを先に読ませる。位置は動かさない（軸を増やさない）。
+     2026-12-01 仕上げ: 読み物の第1節は外した（出典の括弧書きを含む通常の本文。22px にすると第2節と大きさがそろわず、約130px 長くなり、「予備調／査」の折れが新しく出た） */
+  .doc > .blk2.thk:first-child:has(> .bd2 > .pp):not(:has(> .bd2 > :not(.pp))) > .bd2 .pp p { font-size: var(--t4); line-height: 2; letter-spacing: .05em; }
 }
 /* 2 冒頭の説明: 3文以上は1文を1段に（組み立ての道具が .sn で包む）。文の中は近く（行間1.85）、文の間は遠く（12〜14px） */
 .dh .dlead p .sn { display: block; }
@@ -1064,11 +1065,13 @@ section:has(> #approach) .bd2 ol.st p.ph { word-break: keep-all; overflow-wrap: 
 }
 /* 3 代表あいさつは変えない（見出しとの距離を広げる案は、2回目の採点で「差なし・隣の区画とそろわない」。帯にする案は審査が割れたので、ご判断待ち） */
 /* 4 業務の地図（PC の図だけ）: 主（内側の4つ＝太字）と従（外側の8つ＝淡い字と点）。位置と大きさは同じ */
-.smap .full .sub text { fill: var(--fg2); }
-.smap .full .sub circle { fill: var(--fg2); }
+/* 2026-12-01 仕上げ: 外側の8つは淡くしすぎない。--fg2（文字と地の比 ペーパー 5.46・ライト 5.72・ダーク 7.89）から、文字の色の 78% に（同 7.04・7.44・9.46。3モードとも 7 以上）。
+   主従は太さ（内側 700・外側 500）と丸の形で付いているので、色の差は「読むのに力が要らない」範囲に留める。新しい色は足していない（--fg の濃さだけ） */
+.smap .full .sub text { fill: var(--fg2); fill: color-mix(in srgb, var(--fg) 78%, transparent); }
+.smap .full .sub circle { fill: var(--fg2); fill: color-mix(in srgb, var(--fg) 78%, transparent); }
 .smap .full .core text { font-weight: 700; }
 /* 5 禁則を厳しく: 小さいかな・長音で行を始めない（「コ／ーポレート」「な／っていきます」を防ぐ） */
-main p, main dd, main dt, main li, main h1, main h2, main h3 { line-break: strict; }
+main p, main dd, main dt, main li, main h1, main h2, main h3, main td, main th { line-break: strict; }   /* 2026-12-01: 表の中も（見本の表で「ワークフロ／ー」「変わ／った」が6か所残っていた） */
 /* 6 事務所案内の「資格の確認」の長い URL: 外部の書体が読み込めないとき、幅320 で 33px はみ出していた（本番にもあった弱点）。URL は途中で折ってよい */
 .p-office .bd2 dl.rw2 dd { overflow-wrap: anywhere; }
 
