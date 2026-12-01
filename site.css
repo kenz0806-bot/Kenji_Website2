@@ -431,7 +431,9 @@ a.ln, .bd2 a.lk, .bd2 dd a, .bd2 p a { text-underline-offset: 6px; }
 @media (max-width: 959px) { .two > .stk:empty { display: none; } }
 .bd2 .fe b { word-break: keep-all; overflow-wrap: anywhere; }
 /* 差し色 真朱(深めの朱。2026-11-20 朝、ご本人「朱色もいいんだよなー。かっこいい」→ 博報堂の朱と重ならないよう、鮮やかさを抑えて深く) */
-:root[data-acc="shinshu"] { --acc: #df644b; } :root[data-acc="shinshu"][data-tone="light"] { --acc: #a83a22; }
+/* 2026-12-01 DEEP VERMILION: 真朱を、少し黒みのある深い朱色に(ペーパー #a2361f → #922822、ライト #a83a22 → #972c25、ダーク #df644b → #dd675c)。
+   地との比は ペーパー 7.13・ライト 7.13・ダーク 4.73。ダークは暗くすると 4.5 を割るので、色相と鮮やかさだけ動かした */
+:root[data-acc="shinshu"] { --acc: #dd675c; } :root[data-acc="shinshu"][data-tone="light"] { --acc: #972c25; }
 /* プロフィールのお写真: 大きすぎない(2026-11-20 朝、ご本人「顔写真でかすぎ」)。PC は幅 280px まで、スマホは小さめのお写真の横にお名前 */
 .pf { max-width: 280px; }
 @media (max-width: 959px) {
@@ -473,7 +475,7 @@ a.ln, .bd2 a.lk, .bd2 dd a, .bd2 p a { text-underline-offset: 6px; }
   --line: rgba(38, 34, 29, .26); --line2: rgba(38, 34, 29, .11); --gold: #96701c; --acc: #6a4fae;
   --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2326221d' stroke-opacity='.05'%3E%3Ccircle cx='0' cy='0' r='80'/%3E%3Ccircle cx='160' cy='160' r='80'/%3E%3Cpath d='M0 80h160M80 0v160'/%3E%3C/svg%3E");
   color-scheme: light; }
-:root[data-tone="paper"][data-acc="shu"] { --acc: #c0391f; } :root[data-tone="paper"][data-acc="shinshu"] { --acc: #a2361f; } :root[data-tone="paper"][data-acc="kin"] { --acc: #8f6814; }
+:root[data-tone="paper"][data-acc="shu"] { --acc: #c0391f; } :root[data-tone="paper"][data-acc="shinshu"] { --acc: #922822; } :root[data-tone="paper"][data-acc="kin"] { --acc: #8f6814; }
 :root[data-tone="paper"] body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 :root[data-tone="paper"] .venn .c { mix-blend-mode: multiply; }
 :root[data-tone="paper"] .kv img, :root[data-tone="paper"] .door img { filter: sepia(.1) saturate(.9); }
@@ -1074,5 +1076,44 @@ section:has(> #approach) .bd2 ol.st p.ph { word-break: keep-all; overflow-wrap: 
 main p, main dd, main dt, main li, main h1, main h2, main h3, main td, main th { line-break: strict; }   /* 2026-12-01: 表の中も（見本の表で「ワークフロ／ー」「変わ／った」が6か所残っていた） */
 /* 6 事務所案内の「資格の確認」の長い URL: 外部の書体が読み込めないとき、幅320 で 33px はみ出していた（本番にもあった弱点）。URL は途中で折ってよい */
 .p-office .bd2 dl.rw2 dd { overflow-wrap: anywhere; }
+
+/* ===== 2026-12-01 HUMAN EDITORIAL / DEEP VERMILION(最終) =====
+   色・写真・動きは足していない。手の跡は3つだけ: 赤ペンの線1本(トップ)、手書きの Message(事務所について)、手で描いた工程番号(実務支援) */
+/* 1 トップ「シンプルにするもの」: 3語を明朝で大きく、1語1行の索引に。右に「一文＋補足」を2段で */
+.simple3 { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 56px; border-bottom: 1px solid var(--line); }
+.simple3 li { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: baseline; gap: 6px 40px; padding: 34px 0 40px; }
+.simple3 b { grid-row: 1 / 3; position: relative; justify-self: start; font: 500 clamp(52px, 6vw, 88px)/1.15 var(--min); letter-spacing: .1em; margin-right: -.1em; }
+.simple3 .h { grid-column: 2; margin: 0; font-size: clamp(var(--t3), 1.7vw, 24px); line-height: 1.8; }
+.simple3 .f { grid-column: 2; margin: 0; font-size: var(--t2); line-height: 1.9; color: var(--fg2); }
+@media (max-width: 767px) {
+  .simple3 li { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 26px 0 30px; }
+  .simple3 b { grid-row: auto; font-size: 52px; } .simple3 .h, .simple3 .f { grid-column: 1; } .simple3 .h { margin-top: 6px; }
+}
+@media (max-width: 639px) { .simple3 { margin-top: 28px; } .simple3 .h { font-size: var(--t3); } }
+/* 2 赤ペンの線: 「減らすのは、作業だけではありません。」の「作業だけでは」の下に1本だけ。飾りなので読み上げには出ない。動かさない */
+.simple-l .pen { position: relative; }
+.simple-l .pen::after { content: ""; position: absolute; left: -.02em; right: .05em; bottom: -.2em; height: 8px; background: var(--acc); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1.2 6.3C40 5.5 95 5.9 150 5C170 4.7 188 4.3 198.8 4C199.6 4 199.7 5 198.9 5.2C185 5.7 150 6.3 100 7.1C60 7.6 30 7.4 1.6 7.9C.5 8 .3 6.4 1.2 6.3Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M1.2 6.3C40 5.5 95 5.9 150 5C170 4.7 188 4.3 198.8 4C199.6 4 199.7 5 198.9 5.2C185 5.7 150 6.3 100 7.1C60 7.6 30 7.4 1.6 7.9C.5 8 .3 6.4 1.2 6.3Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+@media (max-width: 639px) { .simple-l .pen::after { height: 6px; bottom: -.18em; } }
+/* 3 トップ「着手まで」: 箱をやめ、工程の名前と料金だけに。条件は下の2段に残す。お問い合わせの後の流れ(.flow.sm)は変えない */
+.flow:not(.sm) { gap: 0 40px; margin-top: 56px; }
+.flow:not(.sm) li { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 2px 20px; padding: 26px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.flow:not(.sm) b { grid-row: 1 / 3; }
+.flow:not(.sm) h3 { margin: 0; }
+.flow:not(.sm) .pr { grid-column: 2; margin-top: 2px; }
+.flow:not(.sm) + .flow-nt { margin-top: 40px; }
+.flow:not(.sm) + .flow-nt .btns { margin-top: 24px; }
+@media (max-width: 1023px) { .flow:not(.sm) { gap: 28px; } }
+@media (max-width: 639px) { .flow:not(.sm) { margin-top: 32px; gap: 0; } .flow:not(.sm) li { padding: 20px 0 22px; } .flow:not(.sm) li:last-child { border-bottom: 1px solid var(--line); } }
+/* 4 事務所について「代表あいさつ」: 既存の英語 Message だけを手書きの書体に(グレーのまま)。書体が読めないときは Outfit のまま出る */
+h2#message .je { justify-self: start; font: 400 24px/1.1 "Nothing You Could Do", var(--en); letter-spacing: .01em; color: var(--fg2); transform: rotate(-2deg); transform-origin: left center; margin: 6px 0 0 -1px; }
+@media (max-width: 639px) { h2#message .je { font-size: 22px; margin-top: 4px; } }
+/* 5 実務支援「仕事の進め方」: 01〜06 を手で描いた数字に。数字の文字(.hn-t)は見えない形で残し、絵(.hn-s)は読み上げから外してある */
+.bd2 ol.st.hn b { display: block; height: 36px; padding-top: 0; line-height: 1; }
+.bd2 ol.st.hn .hn-s { display: block; height: 36px; width: auto; margin-left: -2px; fill: currentColor; }
+.hn-t { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 639px) { .bd2 ol.st.hn b, .bd2 ol.st.hn .hn-s { height: 32px; } }
+@media print { .simple-l .pen::after { display: none; } }
 
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
