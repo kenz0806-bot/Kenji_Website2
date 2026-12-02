@@ -1,0 +1,30 @@
+/* 図解（3か所）。筆の線＋藤・辛子・朱の淡い塗り。字はふつうの文字（絵の中に入れない）。本文より前に出ない。 */
+:root { --z1: #b49ae6; --z2: #d9b25c; --z3: var(--acc); --zf: .3; }
+:root[data-tone="light"] { --z1: #6e52b5; --z2: #b98a1e; --zf: .2; }
+:root[data-tone="paper"] { --z1: #6a4fa8; --z2: #b5861c; --zf: .22; }
+.zu { margin: 0; padding: 8px 0 0; }
+.bd2 > .zu { margin-top: 40px; } .bd2 > .zu:first-child { margin-top: 0; } .bd2 > .zu + dl { margin-top: 40px; }
+.zu svg { display: block; width: 100%; height: auto; overflow: visible; }
+.zu path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.zu .ink { fill: var(--fg); stroke: none; } .zu .ink1 { fill: var(--z1); stroke: none; } .zu .ink3 { fill: var(--z3); stroke: none; }
+.zu .mk { stroke: #fff; stroke-width: 9; fill: none; }
+.zu .dsh { stroke: var(--fg); stroke-width: 1.6; stroke-dasharray: .1 6; }
+.zu .b { stroke: none; } .zu .b1 { fill: var(--z1); fill-opacity: var(--zf); } .zu .b2 { fill: var(--z2); fill-opacity: calc(var(--zf) + .08); }
+.zu .mech2 { fill: var(--fg3); fill-opacity: .36; }
+.zu b { font: 700 var(--t2)/1.6 var(--sans); letter-spacing: .06em; color: var(--fg); word-break: keep-all; overflow-wrap: anywhere; }
+.zu span { font: 500 var(--t1)/1.7 var(--sans); letter-spacing: .04em; color: var(--fg2); word-break: keep-all; overflow-wrap: anywhere; }
+.zl { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); margin-top: 16px; text-align: center; }
+.zl > div { display: grid; gap: 4px; align-content: start; justify-items: center; padding-inline: 6px; }
+.zl .zl-m b { font-family: var(--min); font-weight: 500; font-size: var(--t3); letter-spacing: .1em; }
+.zl b, .zl span { text-wrap: balance; }
+.zt-back { margin: 0 0 -4px; text-align: center; } .zt-back span { color: var(--z1); letter-spacing: .1em; }
+.zt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; text-align: center; }
+.zt li { display: grid; gap: 4px; align-content: start; justify-items: center; padding-inline: 4px; }
+.zt b { font-family: var(--en); font-weight: 500; font-size: var(--t3); letter-spacing: .02em; }
+/* 動き: 見えたら、線が引かれるように現れ、あとから形と色が現れる（押させない・送りの量に連動させない） */
+.js .zu .dr { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--d3) var(--ease) calc(.15s + var(--i, 0) * .18s); }
+.js .zu.on .dr { stroke-dashoffset: 0; }
+.js .zu .fd { opacity: 0; transition: opacity var(--d2) var(--ease) calc(.6s + var(--i, 0) * .18s); } .js .zu.on .fd { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .js .zu .dr { stroke-dashoffset: 0; transition: none; } .js .zu .fd { opacity: 1; transition: none; } }
+@media print { .js .zu .dr { stroke-dashoffset: 0 !important; } .js .zu .fd { opacity: 1 !important; } }
+@media (max-width: 700px) { .zu b { font-size: 14px; } .zl .zl-m b { font-size: 16px; } .zl span, .zt span { font-size: 12px; } .zl > div { padding-inline: 3px; } .zt b { font-size: 16px; } }
