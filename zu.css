@@ -1,4 +1,4 @@
-/* 図解（3か所）。筆の線＋藤・辛子・朱の淡い塗り。字はふつうの文字（絵の中に入れない）。本文より前に出ない。 */
+/* 図解。筆の線＋藤・辛子・朱の淡い塗り。字はふつうの文字（絵の中に入れない）。本文より前に出ない。 */
 :root { --z1: #b49ae6; --z2: #d9b25c; --z3: var(--acc); --zf: .3; }
 :root[data-tone="light"] { --z1: #6e52b5; --z2: #b98a1e; --zf: .2; }
 :root[data-tone="paper"] { --z1: #6a4fa8; --z2: #b5861c; --zf: .22; }
@@ -28,3 +28,5 @@
 @media (prefers-reduced-motion: reduce) { .js .zu .dr { stroke-dashoffset: 0; transition: none; } .js .zu .fd { opacity: 1; transition: none; } }
 @media print { .js .zu .dr { stroke-dashoffset: 0 !important; } .js .zu .fd { opacity: 1 !important; } }
 @media (max-width: 700px) { .zu b { font-size: 14px; } .zl .zl-m b { font-size: 16px; } .zl span, .zt span { font-size: 12px; } .zl > div { padding-inline: 3px; } .zt b { font-size: 16px; } }
+/* 2026-12-03 に足した7つの図のための決まり */
+.zu .b3 { fill: var(--z3); fill-opacity: calc(var(--zf) + .02); } .zl.zl-top { margin: 0 0 12px; } .zl.zl-one { margin-top: 10px; } .zl.zl-c21 { grid-template-columns: 2fr 1fr; } .zl.zl-rev > div span { order: -1; }
