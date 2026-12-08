@@ -41,7 +41,7 @@
 /* 大きな一文（減らすのは、作業だけではありません。） */
 .simple-l{ font-size: var(--nd-x) !important; line-height: 1.55 !important; letter-spacing: .06em !important; }
 /* 判断・説明・不安 */
-.simple3 b{ font-size: clamp(30px, 3vw, 44px) !important; letter-spacing: .12em !important; }
+/* 判断・説明・不安は、いまの本番の大きさのまま（サイトの見せ場。12-09 の磨き上げで戻した） */
 .rw-en{ font-size: clamp(22px, 2vw, 30px) !important; }
 
 /* カードの英字 → 札 */
@@ -110,7 +110,7 @@ main :is(ul.li > li, ul.li2 > li, .p > span.sn, p > span.sn){
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
   font-weight: 400 !important; font-size: var(--nd-s) !important; line-height: 1.95 !important; letter-spacing: .03em !important;
 }
-main :is(dd, p, li) :is(a.lk, a.ln, .tk, b){ font-size: inherit !important; }
+main :is(dd, p, li:not(.simple3 > li)) :is(a.lk, a.ln, .tk, b){ font-size: inherit !important; }
 main .bd2 p.gh{ font-weight: 500 !important; }
 /* リード・小見出し 20px */
 main :is(.dlead > p, li > h3, .era > h3, .stk > h2.ct-s, p.lead, .simple3 .h, .pan > b, p > b, .rw-ja, .ea-ja, .hb > span, .zl-m > b, details > summary, h3.asks-h){
@@ -118,9 +118,9 @@ main :is(.dlead > p, li > h3, .era > h3, .stk > h2.ct-s, p.lead, .simple3 .h, .p
 }
 /* 節の見出し 26px */
 main :is(.jh2 .jt, .sh h2 .ja, .duo2 .ja, .rw-en, .ea-en, p.pr > span){ font-size: var(--nd-h) !important; }
-main :is(li > b, b > .hn-t){ font-size: var(--nd-h) !important; }
+main :is(li:not(.simple3 > li) > b, b > .hn-t){ font-size: var(--nd-h) !important; }
 /* ページの見出し・大きな一文 34px */
-main :is(.dh .dt, .dh .dt .l, .dh .dt span, .kv .cap .sub, .simple-l, .cta .state, p.state, .say, .sl, .sl span, .hand .hh, h3.state, .simple3 b){
+main :is(.dh .dt, .dh .dt .l, .dh .dt span, .kv .cap .sub, .simple-l, .cta .state, p.state, .say, .sl, .sl span, .hand .hh, h3.state){
   font-size: var(--nd-x) !important; line-height: 1.5 !important; letter-spacing: .05em !important; font-weight: 500 !important;
 }
 /* 札・ナビ 15px、注記 13px */
@@ -149,12 +149,22 @@ main .cap .nm{ font-size: var(--nd-h) !important; }
 .duo2 > a.nd-sub .ja{ font-size: var(--nd-4) !important; }
 @media (max-width: 767px){ .duo2{ grid-template-columns: minmax(0, 1fr) !important; } }
 
-/* ── 余白（博報堂から借りる「間」）: 節と節のあいだを 1.3 倍に。字や色は足さない（12-09）
-   元の実測: 節 72〜128px（12vw）、下層の区切り 48〜88px（8vw）、結び・次へ 72〜128px。すべて ×1.3 ── */
-main > section.sec.gut{ padding-bottom: clamp(94px, 15.6vw, 166px) !important; }
-main > section.sec.gut:first-of-type{ padding-top: clamp(94px, 15.6vw, 166px) !important; }
-main section.blk2{ padding-block: clamp(62px, 10.4vw, 114px) !important; }
-main section.cta, main a.nxt{ margin-top: clamp(94px, 15.6vw, 166px) !important; }
+/* ── 余白: 本文1行（16.5px × 1.85 ≒ 32px）の倍数だけを使う（12-09 磨き上げ）
+   日本デザインセンターも、節の間＝本文8行分、導入→最初の節＝4行分（実測）。
+   段は 32／64／96／160px の4つ。PC は 節 160・区切り 96・見出しの下 64、スマホは 節 96・区切り 64・見出しの下 32 ── */
+main > section.sec.gut{ padding-bottom: 96px !important; }
+main > section.sec.gut:first-of-type{ padding-top: 96px !important; }
+main section.blk2{ padding-block: 64px !important; }
+main section.cta, main a.nxt{ margin-top: 96px !important; }
+main > section.sec > .sh{ margin-bottom: 32px !important; }
+main > section.sec > .sh + *{ margin-top: 0 !important; }
+@media (min-width: 768px){
+  main > section.sec.gut{ padding-bottom: 160px !important; }
+  main > section.sec.gut:first-of-type{ padding-top: 160px !important; }
+  main section.blk2{ padding-block: 96px !important; }
+  main section.cta, main a.nxt{ margin-top: 160px !important; }
+  main > section.sec > .sh{ margin-bottom: 64px !important; }
+}
 
 /* ── 触れたときの反応を日本デザインセンターの実測に合わせる（12-09。ndc_研究_v1.md 3章、data/hover_1440.json）
    実測: 触れると瞬時（0.05 秒未満）に変わり、離すと 0.3 秒 ease-out で戻る。カードの写真は不透明度 1→0.8。矢印は動かさない（移動量 0px）。
@@ -176,3 +186,26 @@ main section.cta, main a.nxt{ margin-top: clamp(94px, 15.6vw, 166px) !important;
 .nd-ty{ overflow-wrap: anywhere; }
 /* 読み物の見出しは横に「一覧」が並ぶため、スマホでは見出しに幅を譲る */
 @media (max-width: 767px){ .top-news .sh{ flex-wrap: wrap; } .top-news .sh h2{ flex: 1 1 100%; min-width: 0; } }
+
+/* ── 字組みを日本デザインセンターの実測に寄せる（12-09 磨き上げ。研究 v1 の1章）
+   実測: 見出しは字間 0＋約物の詰め、本文は行の高さ 1.8。間延びを取り、字間は .02em に ── */
+main :is(.jh2 .jt, .sh h2 .ja, .duo2 .ja, p.pr > span, li:not(.simple3 > li) > b, .dh .dt, .dh .dt .l, .dh .dt span, .kv .cap .sub, .simple-l, .cta .state, p.state, .say, .sl, .sl span, .hand .hh, h3.state, .nxt .to, .nxt .to span,
+      .dlead > p, li > h3, .era > h3, .stk > h2.ct-s, p.lead, .simple3 .h, .pan > b, p > b, .rw-ja, .ea-ja, .hb > span, .zl-m > b, details > summary, h3.asks-h, .news b.ph, p.intro){
+  letter-spacing: .02em !important; font-feature-settings: "palt" 1 !important;
+}
+main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .mailbox p, .flow-nt p, .np dd, .key dd, ul.li > li, ul.li2 > li, p > span.sn),
+.sec p:not([class]), .sec dd, .bd2 p, .bd2 dd, .simple3 .f, .duo2 .ds{
+  line-height: 1.85 !important; letter-spacing: .02em !important;
+}
+
+/* ── 揃え線（12-09 磨き上げ）: 本文の列は全ページ 578px（PC）で揃っている（実測）。
+   表の見出しの列が 160／176／192／200px とばらばらだったので、200px に揃え、中身の始まりを一本の線に ── */
+@media (min-width: 768px){
+  dl.rw2 > div, .rows3 > div{ grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 32px !important; }
+  dl.facts > div{ grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 32px !important; }
+  /* トップの2枚: 写真・英字・題・業務・説明を同じ段に置き、題の高さを揃える（subgrid） */
+  .duo2{ grid-template-rows: repeat(5, auto); align-items: stretch !important; }
+  .duo2 > a{ display: grid !important; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; align-items: baseline !important; }
+  .duo2 > a > figure{ align-self: stretch !important; }
+  .duo2 > a.nd-sub figure{ aspect-ratio: auto !important; height: 100%; }
+}

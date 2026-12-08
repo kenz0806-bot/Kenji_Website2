@@ -81,11 +81,12 @@
       var bad = [];
       el.email.value = tidyEmail(el.email.value);
       var name = el.name.value.trim(), email = el.email.value, message = el.message.value.trim();
+      /* 画面の並び（ご相談内容→お名前→メールアドレス）と同じ順に確かめ、最初の漏れへ案内する */
+      var e2 = message.length >= 5 ? '' : 'ご相談内容をご入力ください。一文でも大丈夫です。';
+      mark('message', e2); if (e2) bad.push('message');
       mark('name', name ? '' : 'お名前をご入力ください。'); if (!name) bad.push('name');
       var e1 = emailError(email);
       mark('email', e1); if (e1) bad.push('email');
-      var e2 = message.length >= 5 ? '' : 'ご相談内容をご入力ください。一文でも大丈夫です。';
-      mark('message', e2); if (e2) bad.push('message');
       return bad;
     }
     el.email.addEventListener('blur', function () {

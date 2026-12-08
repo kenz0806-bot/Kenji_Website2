@@ -23,15 +23,13 @@
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var STEP = 120, MIN_STEP = 100, PAUSE = 300;   /* 1字 0.12 秒ずつ始め、各字は 0.5 秒かけて浮かぶ。速くスクロールしても 0.1 秒より速くしない（代表「早過ぎ。忙しく品がない」12-09） */
+  /* 打ち出すのは2か所だけ: トップの開幕（Keep it simple.）と、結びの一文。
+     日本デザインセンターも打ち出しはトップの開幕だけ（実測）。ほかの見出しは止まったまま見せる（12-09 磨き上げ） */
   var SEL = [
     '.hero .ks .l > span',
-    '.sh h2 .ja',
-    '.simple-l',
-    '.kv .cap .sub',
-    '.dh .dt',
-    '.jh2 .jt',
     '.cta .state'
   ].join(',');
+  var STILL = ['.sh h2 .ja', '.simple-l', '.kv .cap .sub', '.dh .dt', '.jh2 .jt'].join(',');
 
   function wrap(el) {
     var lanes = { main: [], dup: [] };
@@ -94,7 +92,13 @@
     requestAnimationFrame(tick);
   }
 
+  function still(el) {
+    var p = el, i = 0;
+    while (p && p !== document.body && i < 4) { if (p.classList.contains('rv') || p.classList.contains('l')) p.classList.add('nd-still'); p = p.parentElement; i++; }
+    el.classList.add('nd-still');
+  }
   function start() {
+    document.querySelectorAll(STILL).forEach(still);
     var items = [];
     document.querySelectorAll(SEL).forEach(function (el) {
       if (el.closest('[hidden]')) return;
