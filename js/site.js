@@ -1,11 +1,9 @@
-/* 佐藤健司公認会計士事務所 サイトの試作の部品(2026-11-20)。見えたら一度だけ現れる／明るい地と暗い地／差し色の見比べ／携帯の目次／手で描いた線 */
 (function () {
   'use strict';
   var root = document.documentElement;
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function all(s) { return [].slice.call(document.querySelectorAll(s)); }
 
-  /* 手で描いた線: 見出しの枠と本文の枠をつないだ段の形を、少しだけ揺らして描く(毎回同じ揺れ) */
   function rnd(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
   function path(pts, r) {
     var d = '', i, k, a, b, n, t;
@@ -29,7 +27,6 @@
     if (anim && !h.classList.contains('drawn')) requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add('drawn'); }); });
   }
 
-  /* 見えたら、一度だけ */
   var els = all('[data-io]');
   function on(e) { e.classList.add('in'); if (e.classList.contains('hand')) draw(e, true); }
   if (!('IntersectionObserver' in window)) els.forEach(on);
@@ -40,9 +37,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(redraw, 150); });
 
-  /* MODE: 明るい地と暗い地 */
-  /* 2026-11-24 ご本人の指示: 標準はペーパー。順は ペーパー → ダーク → ライト → ペーパー。
-     選んだモードは、押したときだけ mode に保存する(前は開くたびに tone に保存していたので、選んでいない人にもダークが残っていた) */
   var TONES = ['paper', 'dark', 'light'], TNAME = {paper: 'ペーパー', dark: 'ダーク', light: 'ライト'}, TBG = {paper: '#f3eee4', dark: '#212121', light: '#f5f5f5'};
   function setTone(t, save) { if (TONES.indexOf(t) < 0) t = 'paper'; root.setAttribute('data-tone', t); if (save) store('mode', t);
     all('[data-tone-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tone-btn') === t)); });
@@ -54,21 +48,20 @@
   all('[data-tone-cycle]').forEach(function (b) { b.addEventListener('click', function () { var c = root.getAttribute('data-tone'); if (TONES.indexOf(c) < 0) c = 'paper'; setTone(TONES[(TONES.indexOf(c) + 1) % TONES.length], true); }); });
   setTone(root.getAttribute('data-tone') || 'paper');
 
-  /* 差し色の見比べ(試作だけ) */
   function setAcc(a) { if (a === 'fuji') root.removeAttribute('data-acc'); else root.setAttribute('data-acc', a); store('acc', a);
     all('[data-acc-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-acc-btn') === a)); }); }
   all('[data-acc-btn]').forEach(function (b) { b.addEventListener('click', function () { setAcc(b.getAttribute('data-acc-btn')); }); });
   setAcc(root.getAttribute('data-acc') || 'fuji');
 
-  /* 携帯の目次 */
   var mb = document.querySelector('.menu'), dr = document.querySelector('.drawer');
-  function closeDr() { if (!dr || !dr.classList.contains('open')) return; dr.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; document.body.style.overflow = ''; }
+  function bg(on) { Array.prototype.forEach.call(document.body.children, function (el) { if (el === dr || el.contains(mb) || el.tagName === 'SCRIPT') return; if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); }
+  function closeDr(back) { if (!dr || !dr.classList.contains('open')) return; dr.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; document.body.style.overflow = ''; bg(false); if (back) mb.focus(); }
   if (mb && dr) {
-    mb.addEventListener('click', function () { var o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDr(); });
+    mb.addEventListener('click', function () { var o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; bg(o); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDr(true); });
+    window.addEventListener('resize', function () { if (dr.classList.contains('open') && getComputedStyle(mb).display === 'none') closeDr(false); });
   }
 
-  /* スマホの下の細い帯: 冒頭(一画面目)を過ぎたら出す。結びのお問い合わせ・結びの一覧が見えている間は引っ込める */
   var sb = document.querySelector('.sbar');
   if (sb && 'IntersectionObserver' in window) {
     var first = document.querySelector('main .hero, main .kv, main .dh, main .ph1'), seen = new Set();
@@ -78,17 +71,15 @@
     if (first) sio.observe(first); away.forEach(function (e) { sio.observe(e); });
   }
 
-  /* Page Top: Safari では空の目印(#top)へ移らないことがあるので、押したら先頭へ動かす(2026-11-20 本番の試験で見つけた) */
   all('a.totop').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var r = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       try { window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' }); } catch (x) { window.scrollTo(0, 0); }
-      var m = document.getElementById('main'); if (m) { try { m.focus({ preventScroll: true }); } catch (x) { /* 古いブラウザ */ } }
+      var m = document.getElementById('main'); if (m) { try { m.focus({ preventScroll: true }); } catch (x) {   } }
     });
   });
 
-  /* よくあるご質問: 開け閉めを、静かに伸び縮みさせる */
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   all('.fq details').forEach(function (dt) {
     var sm = dt.querySelector('summary'), body = dt.querySelector('summary + *'); if (!sm || !body || !body.animate || reduce) return;
@@ -105,7 +96,6 @@
     });
   });
 
-  /* 画面の移り変わり: サイトの中のページへ移るとき、幕を静かに降ろしてから移る。次の画面では幕が上がる */
   function lift() { root.classList.remove('pt-out'); if (root.classList.contains('pt-in')) { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('pt-go'); root.classList.remove('pt-in'); setTimeout(function () { root.classList.remove('pt-go'); }, 1300); }); }); } }
   lift();
   window.addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('pt-out', 'pt-in', 'pt-go'); } });
@@ -114,12 +104,13 @@
     var a = e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
     var href = a.getAttribute('href');
     if (!href || a.target === '_blank' || a.hasAttribute('download') || /^(https?:|mailto:|tel:|#)/.test(href) || /\.pdf($|#)/.test(href)) return;
-    var u; try { u = new URL(href, location.href); } catch (x) { return; }   /* SVG の中のリンクは a.href が文字でないので、href の文字から作る */
+    var u; try { u = new URL(href, location.href); } catch (x) { return; }
     if (u.origin !== location.origin) return;
-    if (u.pathname === location.pathname && u.search === location.search) { closeDr(); return; }   /* 同じページの中の移動は、幕を降ろさない */
+    if (u.pathname === location.pathname && u.search === location.search) { closeDr(); return; }
     e.preventDefault(); closeDr();
-    try { sessionStorage.setItem('pt', '1'); } catch (x) { /* 幕は出ないが、移動はする */ }
+    try { sessionStorage.setItem('pt', '1'); } catch (x) {   }
     root.classList.add('pt-out');
     setTimeout(function () { location.href = u.href; }, 520);
   });
 })();
+;(function(){var r=document.documentElement;if(!r.classList.contains('nosm'))return;var moved=false,done=false,q=0,ro=null;['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){moved=true;},{once:true,passive:true});});function fit(){if(moved||done||!location.hash)return;var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}if(t)t.scrollIntoView({block:'start'});}function end(){if(done)return;fit();done=true;if(ro)ro.disconnect();r.classList.remove('nosm');}function calm(){clearTimeout(q);q=setTimeout(end,600);}addEventListener('load',function(){var f=(document.fonts&&document.fonts.ready)||Promise.resolve();f.then(function(){requestAnimationFrame(function(){fit();if(window.ResizeObserver){ro=new ResizeObserver(function(){fit();calm();});ro.observe(document.body);}calm();setTimeout(end,4000);});});});})();

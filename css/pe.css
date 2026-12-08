@@ -1,0 +1,14 @@
+:root{ --pe-ruri: #193A66; --pe-kin: #D9A13D; --pe-shi: #F3EEE4; --pe-sumi: #26221D; --pe-shu: #922822; }
+:root[data-pe]:not([data-tone="light"]):not([data-tone="paper"]){ --pe-ruri-t: #a9bbdb; }
+:root[data-pe]:is([data-tone="light"], [data-tone="paper"]){ --pe-ruri-t: var(--pe-ruri); }
+:root[data-pe] section:has(> .simple-l){ position: relative; }
+:root[data-pe].js section:has(> .simple-l) .rv{ opacity: 1 !important; transform: none !important; transition: none !important; }
+.pe-art{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+@media print{.pe-art{ display: none; }}
+:root[data-pe~="D"] .bv-art{ display: none !important; }
+:root[data-pe~="D"]:is([data-ex="U2"], [data-ex="U3"]) .ex-dup{ --acc: #e07a6f !important; background: var(--pe-d-bg, var(--pe-ruri)) !important; color: #f3eee4 !important; transition: clip-path 1.2s cubic-bezier(.65, 0, .35, 1) .1s, background-color 2.4s cubic-bezier(.4, 0, .2, 1) .2s; }
+:root[data-pe~="D"][data-tone="light"]{ --pe-d-bg: #24497a; }
+:root[data-pe~="D"]:not([data-tone="light"]):not([data-tone="paper"]) .ex-dup{ --acc: #e07a6f !important; background: #10213b !important; color: #f3eee4 !important; }
+:root[data-pe~="D"] .pe-star{ fill: var(--pe-kin); }
+@media (prefers-reduced-motion: reduce){:root[data-pe] .ex-dup{ transition: none !important; }
+:root[data-pe] .pe-art *{ transition: none !important; animation: none !important; }}

@@ -1,0 +1,11 @@
+@media (min-width: 900px){:root[data-ai~="UC"] section:has(> .simple-l){
+    display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(48px, 5.6vw, 96px);
+    grid-template-rows: auto auto 1fr; align-items: start;
+  }
+:root[data-ai~="UC"] section:has(> .simple-l) > .sh{ grid-column: 1 / -1; grid-row: 1; }
+:root[data-ai~="UC"] section:has(> .simple-l) > .simple-l{ grid-column: 1; grid-row: 2 / 4; align-self: stretch; margin-top: clamp(40px, 5vw, 64px); }
+:root[data-ai~="UC"] .simple-l .ex-dup{ left: -100vw !important; right: 0 !important; width: auto !important; padding-left: 100vw !important; padding-right: 0 !important; }
+:root[data-ai~="UC"] section:has(> .simple-l) > .rw-top{ grid-column: 2; grid-row: 2; margin-top: clamp(40px, 5vw, 64px) !important; padding-top: clamp(56px, 10vh, 104px) !important; }
+:root[data-ai~="UC"] section:has(> .simple-l) > .simple3{ grid-column: 2; grid-row: 3; }
+:root[data-ai~="UC"] .simple3 li{ grid-template-columns: minmax(0, 1fr) !important; }
+:root[data-ai~="UC"] .simple3 li :is(.h, .f){ grid-column: 1 !important; grid-row: auto !important; }}

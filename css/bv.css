@@ -1,0 +1,4 @@
+:root[data-bv]:not([data-bv="0"]):is([data-ex="U2"], [data-ex="U3"]) .ex-dup{ --acc: #dd675c; background: #111b3d; color: #f1e8d8; isolation: isolate; overflow: hidden; }
+:root[data-bv]:not([data-bv="0"]):is([data-ex="U2"], [data-ex="U3"]):not([data-tone="light"]):not([data-tone="paper"]) .ex-dup{ --acc: #922822; background: #c9c3b8; color: #17181b; }
+.bv-art{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
+@media print{.bv-art{ display: none; }}

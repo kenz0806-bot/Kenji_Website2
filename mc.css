@@ -1,4 +1,3 @@
-/* 名刺の部品の様式。いまのサイトの css/c2.css から、名刺に関わる決まりだけを機械的に取り出したもの */
 .mc{--ai:#d3ad5a;--cw:clamp(360px, min(60vw, calc(100vw - 500px), calc((100svh - 326px) * 1.655)), 980px);--disp:"Archivo", "Helvetica Neue", Arial, sans-serif;--gold:#d3ad5a;--goth:"Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;--gothic:"Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;--ink:#0b1226;--iris:calc(var(--cw) * .64);--key:clamp(9px, 1.05vw, 13px);--min:"Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;--mincho:"Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;--text-d:#e9eef8;}
 .mc{--iris: calc(var(--cw) * .64); --key: clamp(9px, 1.05vw, 13px); --kx: calc(-1 * min(40vw, 320px)); --cw: clamp(220px, min(86%, calc((100vh - 400px) * 1.4)), 520px); position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; perspective: 1300px; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);}
 .mc::before{content: ""; position: absolute; left: 50%; top: 50%; width: min(150%, 900px); aspect-ratio: 1.5 / 1; transform: translate(-50%, -50%); pointer-events: none; background: radial-gradient(closest-side, rgba(143, 185, 242, 0.15), rgba(143, 185, 242, 0.05) 55%, rgba(143, 185, 242, 0) 100%);}
@@ -97,39 +96,39 @@
 @media (min-width: 1001px){.hero .mc-hello{text-align: right; padding-right: 8px;}}
 @media (min-width: 1001px){.hero .mc{--cw: clamp(360px, min(60vw, calc(100vw - 500px), calc((100svh - 326px) * 1.655)), 980px);}}
 @media (min-width: 761px) and (max-width: 1000px){.hero .mc{margin-top: 38px;}}
-@keyframes irisIn { 
+@keyframes irisIn{
   0% { transform: scale(0); }
   100% { transform: scale(1); }
 }
-@keyframes irisOut { 
+@keyframes irisOut{
   100% { transform: scale(0); }
 }
-@keyframes faceIn { 
+@keyframes faceIn{
   0% { opacity: 0; transform: scale(1); }
   100% { opacity: 1; transform: scale(1); }
 }
-@keyframes irisZoom { 
+@keyframes irisZoom{
   0% { transform: scale(1.1); }
   100% { transform: scale(1); }
 }
-@keyframes offer { 
+@keyframes offer{
   0% { opacity: 0; transform: translateY(12px); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes accept { 
+@keyframes accept{
   0% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(-12px); }
 }
-@keyframes shadowIn { 
+@keyframes shadowIn{
   0% { opacity: 0; }
   100% { opacity: var(--so, .7); }
 }
-@keyframes keyIn { 
+@keyframes keyIn{
   0% { opacity: 0; transform: translateX(var(--kx)); }
   14% { opacity: 1; }
   100% { opacity: 1; transform: translateX(0px); }
 }
-@keyframes present { 
+@keyframes present{
   0% { opacity: 0; transform: translate3d(0px, 8.46%, -220px) rotateY(80deg) rotateX(0deg) scale3d(0.06, 0, 1); }
   2% { opacity: 1; transform: translate3d(0px, 8.46%, -220px) rotateY(80deg) rotateX(0deg) scale3d(0.06, 0, 1); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
   15% { opacity: 1; transform: translate3d(0px, 8.46%, -220px) rotateY(80deg) rotateX(0deg) scale3d(0.06, 1, 1); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
@@ -139,53 +138,32 @@
   80% { opacity: 1; transform: translate3d(0px, 0px, 0px) rotateY(0deg) rotateX(-8deg) scale3d(1, 1, 1); animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
   100% { opacity: 1; transform: translate3d(0px, 0px, 0px) rotateY(0deg) rotateX(0deg) scale3d(1, 1, 1); }
 }
-@keyframes sheen { 
+@keyframes sheen{
   100% { background-position: -170% 0px; }
 }
-@keyframes nod { 
+@keyframes nod{
   0%, 100% { transform: rotateX(0deg); }
   42% { transform: rotateX(-9deg); }
 }
-
-/* ===== 名刺の高級感(2026-11-19 夜・試作。本番には出していない) =====
-   ご本人「この名刺のアニメーションもっと高級感とか、全体とのバランス欲しいな」。
-   残すもの: 丸い窓・設計図をのぞく動き・お辞儀・金の点(ブランドの資産)。変えるのは色と細部だけ。
-   考え方: 鮮やかな青と機械っぽい印をやめ、上質な紙と、腕時計の文字盤のような静かな窓に。 */
-
-/* 1. 紙: 青みの白 → 生成りの上質紙(ページの地と同じ系統) */
-.mc-card { background: linear-gradient(160deg, #fdfcf8 0, #f7f5ef 56%, #efece4 100%); border-color: rgba(60, 52, 36, .1); }
-.mc-edge { background: #d6cfbf; }
-.mc-card::before { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0) 60%) 130% 0 / 260% 100% no-repeat; }
-.mc-card::after { background: linear-gradient(105deg, rgba(120, 100, 60, 0) 34%, rgba(120, 100, 60, .035) 48%, rgba(120, 100, 60, 0) 62%) var(--sx, 50%) 0 / 220% 100% no-repeat; }
-
-/* 2. 丸い窓: 鮮やかな青 → ページと同じ深い紺。中心をわずかに明るくして、レンズの奥行きに。縁は細い一本 */
-.mc-plan { background:
+.mc-card{ background: linear-gradient(160deg, #fdfcf8 0, #f7f5ef 56%, #efece4 100%); border-color: rgba(60, 52, 36, .1); }
+.mc-edge{ background: #d6cfbf; }
+.mc-card::before{ background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0) 60%) 130% 0 / 260% 100% no-repeat; }
+.mc-card::after{ background: linear-gradient(105deg, rgba(120, 100, 60, 0) 34%, rgba(120, 100, 60, .035) 48%, rgba(120, 100, 60, 0) 62%) var(--sx, 50%) 0 / 220% 100% no-repeat; }
+.mc-plan{ background:
     radial-gradient(circle calc(var(--r1, 0) * 1cqw) at var(--x1, 50%) var(--y1, 50%), rgba(240, 236, 226, 0) calc(100% - 1.5px), rgba(240, 236, 226, .95) calc(100% - 1.5px), rgba(240, 236, 226, .95) 100%),
     radial-gradient(ellipse calc(var(--r1, 0) * .62cqw) calc(var(--r1, 0) * .4cqw) at calc(var(--x1, 50%) - var(--r1, 0) * .34cqw) calc(var(--y1, 50%) - var(--r1, 0) * .46cqw), rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 100%),
     radial-gradient(circle calc(var(--r1, 0) * 1.25cqw) at var(--x1, 50%) var(--y1, 50%), #26396a 0, #15264f 55%, #0d1a3a 100%); }
-/* 光は左上から一つ(サイトの決まり)。にじませず、レンズの面のつやとして */
-.mc-bp { stroke: rgba(240, 236, 226, .86); stroke-width: .8; }
-.mc-plan .mc-name, .mc-plan .mc-title, .mc-back .mc-name, .mc-back .mc-title { -webkit-text-stroke: .7px rgba(240, 236, 226, .92); }
-.mc-plan .mc-title, .mc-back .mc-title { color: rgba(234, 229, 216, .86); -webkit-text-stroke: 0; }
-
-/* 3. 機械っぽい印をやめる: 座標の数字・角の印は出さない。縁の目盛りは止めて、ごく淡く(文字盤の目盛りのように) */
-.mc-read, .mc-lock { display: none !important; }
-.mc-ret svg { stroke: rgba(234, 229, 216, .5); opacity: .55; }
-
-/* 4. にじみと、写真を横切る線をやめる */
-.mc::before, .mc::after { display: none; }
-
-/* 5. 影: 黒く重い → ページの紺で、薄く広く */
-.mc-shadow { background: rgba(11, 23, 51, .3); filter: blur(15px); }
-
-/* 6. つり合い: 写真の右に収まる大きさに少しだけ小さく */
-.hero .hero-r .mc { --cw: clamp(230px, 28vw, 420px) !important; }
-@media (max-width: 640px) { .hero .hero-r .mc { --cw: min(68vw, 300px) !important; } }
-
-/* top9: 窓の縁は細い線だけ。名刺は冒頭のカードの右下に */
-.mc-ret { display: none !important; }
-.hero .hero-r .mc { --cw: clamp(232px, 27vw, 400px) !important; margin: 0 !important; }
-@media (max-width: 639px) { .hero .hero-r .mc { --cw: min(64vw, 280px) !important; } }
-
-/* 名刺: 丸い窓は出さない(ご本人「丸が出てくるアニメーション…安っぽい」2026-11-19)。名刺とお辞儀だけを、静かに */
-.mc-plan, .mc-back, .mc-ret { display: none !important; } .mc-card { cursor: default; }
+.mc-bp{ stroke: rgba(240, 236, 226, .86); stroke-width: .8; }
+.mc-plan .mc-name,.mc-plan .mc-title,.mc-back .mc-name,.mc-back .mc-title{ -webkit-text-stroke: .7px rgba(240, 236, 226, .92); }
+.mc-plan .mc-title,.mc-back .mc-title{ color: rgba(234, 229, 216, .86); -webkit-text-stroke: 0; }
+.mc-read,.mc-lock{ display: none !important; }
+.mc-ret svg{ stroke: rgba(234, 229, 216, .5); opacity: .55; }
+.mc::before,.mc::after{ display: none; }
+.mc-shadow{ background: rgba(11, 23, 51, .3); filter: blur(15px); }
+.hero .hero-r .mc{ --cw: clamp(230px, 28vw, 420px) !important; }
+@media (max-width: 640px){.hero .hero-r .mc{ --cw: min(68vw, 300px) !important; }}
+.mc-ret{ display: none !important; }
+.hero .hero-r .mc{ --cw: clamp(232px, 27vw, 400px) !important; margin: 0 !important; }
+@media (max-width: 639px){.hero .hero-r .mc{ --cw: min(64vw, 280px) !important; }}
+.mc-plan,.mc-back,.mc-ret{ display: none !important; }
+.mc-card{ cursor: default; }

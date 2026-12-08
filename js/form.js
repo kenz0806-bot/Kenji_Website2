@@ -1,13 +1,10 @@
-/* 佐藤健司公認会計士事務所 — ご相談の例・ご相談フォーム・アドレスのコピー(リデザインの試作 版2。いまの本番の動きをそのまま使う)
-   いまの本番サイトの動きを、そのまま使う。この下は、本番の js/site.js から機械的に取り出したもの。
-   試作では、フォームの送り先を「確認用の表示」にしてある(入力の確認までを行い、送信しない)。 */
 (function () {
   'use strict';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function copyText(text, btn, done, idle) {
     function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = idle; }, 2200); }
     function ng() { btn.textContent = 'コピーできませんでした'; setTimeout(function () { btn.textContent = idle; }, 2600); }
-    /* 新しい方式が使えないブラウザ(アプリの中のブラウザなど)では、文字を選んでコピーする古い方式を試す */
+
     function old() {
       try {
         var ta = document.createElement('textarea');
@@ -26,16 +23,13 @@
     } catch (e) { old(); }
   }
 
-  /* ---------- ご相談フォーム ----------
-     入力を確かめ、受け口(data-endpoint)へ送る。メールは受け口の側で送られる。
-     受け口が未設定のときや、通信の仕組みが無い古いブラウザでは、メールでの連絡を案内する。 */
   function askForm() {
     var form = document.getElementById('askForm');
     var done = document.getElementById('askDone');
     var msg = document.getElementById('askMsg');
     if (!form || !done || !msg) return null;
     var endpoint = (form.getAttribute('data-endpoint') || '').trim();
-    var preview = endpoint === 'preview';   /* 確認用の表示: 入力の確認までを行い、送信はしない */
+    var preview = endpoint === 'preview';
     var TO_MAIL = 'お手数ですが、下のメールアドレスへ直接ご連絡ください。';
     if (!window.fetch) {
       form.addEventListener('submit', function (ev) {
@@ -63,12 +57,12 @@
       if (text) { e.textContent = text; e.hidden = false; el[key].setAttribute('aria-invalid', 'true'); }
       else { e.textContent = ''; e.hidden = true; el[key].removeAttribute('aria-invalid'); }
     }
-    /* メールアドレス: 全角で打たれた英数字や＠は半角に直し、空白を除く */
+
     function tidyEmail(v) {
-      try { v = v.normalize('NFKC'); } catch (e) { /* 古いブラウザではそのまま */ }
-      return v.replace(/^[\s\u3000]+|[\s\u3000]+$/g, '');   /* 前後の空白だけ除く(中の空白は誤りとして知らせる) */
+      try { v = v.normalize('NFKC'); } catch (e) {   }
+      return v.replace(/^[\s\u3000]+|[\s\u3000]+$/g, '');
     }
-    /* よくある打ち間違い(末尾) */
+
     var TYPO = {
       'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com',
       'gmial.com': 'gmail.com', 'gnail.com': 'gmail.com', 'yahoo.co.j': 'yahoo.co.jp', 'yahoo.cojp': 'yahoo.co.jp', 'yahoo.co.jo': 'yahoo.co.jp',
@@ -112,7 +106,6 @@
       say(text || '送信できませんでした。通信の状態をご確認のうえ、もう一度「' + label + '」を押してください。入力内容は残っています。うまくいかない場合は、下のメールアドレスへ直接ご連絡ください。', true);
     }
 
-    /* 入力中は、スマホの下の固定ボタンを引っ込める(入力欄や送信ボタンと重ならないように) */
     form.addEventListener('focusin', function () { document.documentElement.classList.add('typing'); });
     form.addEventListener('focusout', function () {
       setTimeout(function () { if (!form.contains(document.activeElement)) document.documentElement.classList.remove('typing'); }, 0);
@@ -120,7 +113,7 @@
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (sending) return;                       /* 二重に送らない */
+      if (sending) return;
       say('');
       var bad = check();
       if (bad.length) {
@@ -132,7 +125,7 @@
       if (!endpoint) { fail('送信先が設定されていないため、送れませんでした。' + TO_MAIL); return; }
 
       sending = true; btn.disabled = true; btn.textContent = '送信しています'; form.setAttribute('aria-busy', 'true');
-      if (!token) token = newToken();            /* やり直しでも同じ番号を使い、受け口の側で重複を捨てる */
+      if (!token) token = newToken();
       var data = {
         company: el.company.value.trim(), name: el.name.value.trim(), email: el.email.value.trim(),
         message: el.message.value.trim(), topic: topic,
@@ -140,7 +133,7 @@
       };
       var ctl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-      /* 文字として送る(事前の問い合わせ通信が要らず、受け口をそのまま呼べる) */
+
       fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data), redirect: 'follow', credentials: 'omit', signal: ctl ? ctl.signal : undefined
@@ -166,25 +159,23 @@
     });
 
     return {
-      /* ご相談の例を選んだとき: 内容を入れて、フォームへ静かに移る */
+
       fill: function (text, subject, quiet) {
         topic = subject || '';
         var cur = el.message.value.trim();
         if (!cur || cur === lastFill) { el.message.value = text; lastFill = text; mark('message', ''); }
-        /* 入力欄にはカーソルを移さない(スマホで、キーボードと自動入力の候補がいきなり開いてしまうため)。
-           代わりに見出しへ移し、読み上げでも「フォームに来た」ことが伝わるようにする */
+
         if (quiet) return;
         var head = document.getElementById('form');
         if (head) {
           head.setAttribute('tabindex', '-1');
-          try { head.focus({ preventScroll: true }); } catch (e) { /* 古いブラウザでは移さない */ }
+          try { head.focus({ preventScroll: true }); } catch (e) {   }
         }
         form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
     };
   }
 
-  /* ご相談の文例。画面の「ご相談の例」と同じ件数・同じ並び(直すときは、ここと index.html の両方) */
   var ASK = {
     jsox: {
       s: "ご相談：J-SOXの構築・運用の見直しについて",
@@ -254,12 +245,10 @@
       copy.addEventListener('click', function () { copyText(addr.textContent.trim(), copy, 'コピーしました', 'アドレスをコピー'); });
     }
 
-    /* ご相談の例: 押すと、その文例を「ご相談内容」に入れて、フォームへ移る */
     var asks = document.querySelectorAll('.asks button[data-ask]');
     var F = askForm();
     if (!asks.length || !F) return;
 
-    /* 「就任のご相談」の案内(上の節)からは、社外監査役の例の見出しへ */
     var jump = document.querySelectorAll('a[data-kind="director"]');
     for (var d = 0; d < jump.length; d++) {
       jump[d].addEventListener('click', function (ev) {
@@ -267,16 +256,16 @@
         if (!h) return;
         ev.preventDefault();
         h.setAttribute('tabindex', '-1');
-        try { h.focus({ preventScroll: true }); } catch (e) { /* 古いブラウザでは移さない */ }
+        try { h.focus({ preventScroll: true }); } catch (e) {   }
         h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
     }
-    /* 別のページから「contact.html#ask-xxx」で来たときは、その文例を入れておく(フォームへは移らない: 先に事実と文例を読めるように) */
+
     var m = (location.hash || '').match(/^#ask-(\w+)$/);
     if (m && ASK[m[1]]) {
       var b0 = document.getElementById('ask-' + m[1]);
       if (b0) {
-        var dt0 = b0.closest ? b0.closest('details') : null; if (dt0) dt0.open = true;   /* 折りたたんだ「そのほかの業務」の文例でも、開いて見せる */
+        var dt0 = b0.closest ? b0.closest('details') : null; if (dt0) dt0.open = true;
         b0.setAttribute('aria-pressed', 'true'); F.fill(ASK[m[1]].b, ASK[m[1]].s, true);
       }
     }

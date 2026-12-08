@@ -1,0 +1,10 @@
+:root:is([data-ty="B"], [data-ty="C"]){ --en: Outfit, "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, "Helvetica Neue", Arial, sans-serif; }
+:root[data-ty="B"] .flow .pr{ font-family: Outfit, "Helvetica Neue", Arial, sans-serif; }
+:root[data-ty="B"] .hero .G.ks{ font-family: Outfit, "Helvetica Neue", Arial, sans-serif; }
+:root:is([data-ty="B"], [data-ty="C"]) main :is(p, li, dd, td, figcaption){ text-autospace: normal; }
+:root:is([data-ty="B"], [data-ty="C"]) :is(.pr, .zt, .zt *, .km, .mc, .mc-card, pre, code, input, textarea, .G, h1, h2, h3, .jt){ text-autospace: no-autospace; }
+:root:is([data-ty="B"], [data-ty="C"]) :is(.nt, .flow-nt p, p.org, p.asks-lead, p.privacy, .letter p, .two p.intro){ max-width: 43.3em; }
+:root:is([data-ty="B"], [data-ty="C"]) .facts dd{ max-width: 43.3em; }
+@media (max-width: 639px){:root:is([data-ty="B"], [data-ty="C"]) .top .km .j{ font-size: 11px; letter-spacing: .1em; }}
+@media (max-width: 359px){:root:is([data-ty="B"], [data-ty="C"]) .top .km .j{ font-size: 10px; letter-spacing: .04em; }}
+@media (max-width: 359px){:root:is([data-ty="B"], [data-ty="C"]) .top-news .sh{ flex-wrap: wrap; row-gap: 4px; }}
