@@ -99,8 +99,11 @@
   function lift() { root.classList.remove('pt-out'); if (root.classList.contains('pt-in')) { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('pt-go'); root.classList.remove('pt-in'); setTimeout(function () { root.classList.remove('pt-go'); }, 1300); }); }); } }
   lift();
   window.addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('pt-out', 'pt-in', 'pt-go'); } });
+  /* 時間の体系（12-09 試作）：ページ移動で待たせない。押したらすぐ移る（いままでは 0.52 秒待ってから移り、移った先も幕が明けるまで約 0.6 秒隠れていた）。
+     もとに戻すときは PT を true に。 */
+  var PT = false;
   document.addEventListener('click', function (e) {
-    if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!PT || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
     var href = a.getAttribute('href');
     if (!href || a.target === '_blank' || a.hasAttribute('download') || /^(https?:|mailto:|tel:|#)/.test(href) || /\.pdf($|#)/.test(href)) return;

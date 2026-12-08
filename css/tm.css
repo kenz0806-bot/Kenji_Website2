@@ -1,0 +1,22 @@
+/* ── 時間の体系（The Art of Motion）2026-12-09 試作 ───────────────────
+   役割は三つ。主役＝名刺の揺れ・打ち出し・光（3表示の切り替え）、脇役＝現れる（字・写真・図）、静けさ＝ほかは止まっている。
+   緩急は二つだけ。
+     現れ  --tm-arrive  (.16,1,.3,1)  9割に届くのは長さの 33%。読めるのは早く、静まるまでの余韻は長い
+     光    (.45,0,.2,1)  切り替えだけ。light.js のまま
+   実測の根拠は 04_資料/時間の体系_報告_v1.md。 */
+:root{ --tm-arrive: cubic-bezier(.16, 1, .3, 1); }
+
+/* 1 静けさ：上の帯の模様は流さない（140 秒で 160px、毎こま描き直し。見える動きはほぼ無い） */
+.pat::before{ animation: none !important; }
+
+/* 2 静けさ：見出しの朱の点は動かさない（決まり「朱の点・字は動かさない」。いまは 0 から膨らむ） */
+.js [data-io] .jh2 .jt::before,
+.js [data-io]:not(.in) .jh2 .jt::before{ transform: none !important; opacity: 1 !important; transition: none !important; }
+
+/* 3 脇役：現れの濃さと位置を同じ緩急に（いまは位置が先に着き、濃さが遅れる） */
+.js .rv{ transition-timing-function: var(--tm-arrive) !important; }
+
+/* 4 主役：開幕は一つの場面に。言葉を打ち終え、句点（黄金の点）が出た瞬間に名刺を差し出す。
+   いまは 1.04 秒で揺れ始め、打ち出しの途中に主役が二つ重なる。句点が出るのは 0.35＋0.12×12＋0.3＝2.09 秒。
+   名刺の揺れ（rl-card.js）はこの遅れを読んで同じ時刻に始まる。 */
+.js .hero .hero-r.rv{ transition-delay: 2.1s !important; }
