@@ -209,3 +209,30 @@ main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .m
   .duo2 > a > figure{ align-self: stretch !important; }
   .duo2 > a.nd-sub figure{ aspect-ratio: auto !important; height: 100%; }
 }
+
+/* ── スマホ（767px 以下）だけ：押しやすさと読みやすさ ─────────
+   押せる所は高さ 44px 以上（Apple の指針の目安）。本文まわりの小さい字は 14px に。
+   ロゴ・名刺の字・図の中の字は形の一部なので変えない。PC は変えない。 */
+@media (max-width: 767px){
+  :root{ --nd-1: 14px; }
+  /* 本文まわりの注記を 14px に（13px → 14px、12.5px → 14px） */
+  main :is(td, dl.facts dt, .pans .goal, .pans .who, .pans .pan > i, p.pr small, .hero-t p.eb, .hero-b p.act span, .fe span, .who-sm small, button.ask, button.ask span, button.pill, ul.trust > li span){ font-size: 14px !important; }
+  /* 読みがな・必須の札・下の帯の字 12px → 13px */
+  main :is(.who p span, .who-sm p span, .field label .req, .field label .opt){ font-size: 13px !important; }
+  a.sbar span{ font-size: 13px !important; }
+
+  /* 押せる所を 44px に */
+  header.top :is(a.logo, button.menu, button.tcyc){ min-height: 44px; }
+  main button.ask, main button.pill, main a.more, main a.ln{ min-height: 44px !important; }
+  main .subnav a{ min-height: 44px; display: flex !important; align-items: center; }
+  /* パンくず・足もとの小さなリンク：字の位置は変えず、押せる範囲だけ上下に広げる */
+  main nav.crumb ol li a{ padding: 12.5px 4px; margin-inline: -4px; }
+  footer ul li a{ display: block !important; padding-block: 10px !important; margin-block: -4px !important; }
+  footer .legal nav.lg-links a{ padding-block: 12px !important; }
+}
+
+/* ── スマホの余白と字組み：日本デザインセンターのスマホ実測に揃える ──
+   左右の余白 24px（実測 1.5rem）、本文 16px（実測 1rem）、節の見出し 24px（実測 24px）。 */
+@media (max-width: 767px){
+  :root{ --gx: 24px; --nd-s: 16px; --nd-h: 24px; }
+}
