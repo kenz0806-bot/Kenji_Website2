@@ -2,7 +2,7 @@
    進め方の図：線の途中から点線が下へ分かれて止まる所に、ふつうの文字を添える。 */
 .zu .zw{ position: relative; }
 .zu .zx{ position: absolute; left: calc(50% + 14px); top: calc((108 - 22) / 92 * 100%); transform: translateY(-50%); white-space: nowrap; font-size: var(--t1); color: var(--fg2); }
-.zu .pp{ fill: var(--bg); stroke: none; }
+.zu .zpp{ fill: var(--bg); stroke: none; }
 .bd2 > .zu + ol.st{ margin-top: 48px; }
 .zu-flow .zl{ margin-top: 20px; }
 @media (max-width: 700px){ .zu .zx{ font-size: 13px; } }
