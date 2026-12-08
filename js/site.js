@@ -28,7 +28,20 @@
   }
 
   var els = all('[data-io]');
-  function on(e) { e.classList.add('in'); if (e.classList.contains('hand')) draw(e, true); }
+  /* 時間の体系 C（12-09）：待たせない現れ。次のときは、現れの動き（せり上がり・淡く浮かぶ）を省いて、すぐ読める状態で見せる。
+     ・速いスクロール（毎秒 1600px 超）のさなか　・キー操作やページ内の移動の直後 1.2 秒　・同じ回に二度目に開いたページの最初の画面
+     ふつうに読み進めるときの動きは今のまま。qk は 2 コマ後に外す（値はもう最後の形なので、外しても動かない）。 */
+  var tmT0 = performance.now(), tmKey = -1e9;
+  addEventListener('keydown', function (e) { if (/^(PageDown|PageUp|End|Home|ArrowDown|ArrowUp| |Spacebar|Tab)$/.test(e.key)) tmKey = performance.now(); }, true);
+  addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) tmKey = performance.now(); }, true);
+  addEventListener('hashchange', function () { tmKey = performance.now(); });
+  function quick() {
+    var t = performance.now();
+    if ((root.classList.contains('seen') || root.classList.contains('nosm')) && t - tmT0 < 1500) return true;
+    if (t - tmKey < 1200) return true;
+    return !!(window.ndScrollV && window.ndScrollV() > 1600);
+  }
+  function on(e) { if (quick()) { e.classList.add('qk'); requestAnimationFrame(function () { requestAnimationFrame(function () { e.classList.remove('qk'); }); }); } e.classList.add('in'); if (e.classList.contains('hand')) draw(e, true); }
   if (!('IntersectionObserver' in window)) els.forEach(on);
   else { var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { on(x.target); io.unobserve(x.target); } }); }, { threshold: .1 }); els.forEach(function (e) { io.observe(e); }); }
   var hands = all('.hand');

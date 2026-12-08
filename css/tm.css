@@ -23,3 +23,12 @@
 
 /* 5 動きを減らす設定：開幕の写真が寄る動き（3.6 秒で 1.03 倍→1 倍）だけが、この設定でも残っていた（実測）。止める */
 @media (prefers-reduced-motion: reduce){ .js .hero::before{ transform: none !important; transition: none !important; } }
+
+/* ── 時間の体系 C（2026-12-09 最終の磨き）：利用者の時間を奪わない ── */
+/* 6 再訪と速い移動：qk の付いた区画は、現れの動きを省いて最後の形で見せる（2 コマ後に qk は外れる） */
+.js .qk .rv, .js .qk.rv, .js .qk .l > span{ transition: none !important; }
+.js .qk.hero::before{ transition: none !important; }
+/* 7 操作部品は待たせない：相談の入口・ボタン・フォーム・ページ内の目次は、はじめから最後の形 */
+.js .rv:is(.act, .btns, .formbox, .mailbox, .subnav), .js a.ob.rv{ opacity: 1 !important; transform: none !important; transition: none !important; }
+/* 8 キーボードで焦点が入った部品は、現れを待たずにすぐ見せる */
+.js .rv:focus-within{ opacity: 1 !important; transform: none !important; transition-delay: 0s !important; }

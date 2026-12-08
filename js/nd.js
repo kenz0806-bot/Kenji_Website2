@@ -102,6 +102,7 @@
     var items = [];
     document.querySelectorAll(SEL).forEach(function (el) {
       if (el.closest('[hidden]')) return;
+      if (el.closest('.hero') && document.documentElement.classList.contains('seen')) return;   /* 時間の体系 C：同じ回に二度目に開いたトップは、打ち出しを繰り返さない */
       var lanes = prep(el); if (lanes) items.push([el, lanes]);
     });
     var io = new IntersectionObserver(function (es) {
