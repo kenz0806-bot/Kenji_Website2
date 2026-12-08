@@ -33,4 +33,16 @@
   /* site.css の .blk2.es1 > .bd2（-2 / -1）より強くするため !important */
   main section.blk2 > .bd2{ grid-column: 7 / -1 !important; }
   main section.blk2 > .bd2:has(> .tbw, > .duo){ grid-column: 1 / -1 !important; }
+
+}
+/* 右半分の中の表（dl.rw2）：見出し欄を 12列の2列分（7〜8列目）に、本文の欄を 9〜12列目に揃える（PC 1440px 以上だけ）。
+   見出し欄 200px のままだと、1440 幅で右の欄が 370px（1行 約22字）に細くなるため。2列分（1440 幅で約178px）にすると右の欄は 390px（約24字）。
+   長い見出しは言葉の切れ目で2行になる（1440 幅で 11 行。「ショートレビューで／多い指摘」など）。
+   1439px 以下では2列分が 175px を切り、「ロードマッ／プ」「選びす／ぎ」のような割れ方が出たので（1400 幅で4か所）、そこは元の 200px のまま。
+   全幅の本文（表や横に広い比べを持つもの）の中の表は対象外。 */
+@media (min-width: 1440px){
+  main section.blk2 > .bd2:not(:has(> .tbw, > .duo)) dl.rw2 > div{
+    grid-template-columns: calc((100% - 5 * 33.7px) / 6 * 2 + 33.7px) minmax(0, 1fr) !important;
+    column-gap: 33.7px !important;
+  }
 }
