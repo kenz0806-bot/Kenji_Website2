@@ -1,0 +1,36 @@
+/* ── 見出しは左、本文は右半分：日本デザインセンター About の組み方（PC 1200px 以上だけ） ──
+   研究記録 ndc_研究_v1.md 2章：12列・溝 2rem（33.7px）。本文は 7列目から右半分（1440 幅で x737・幅602＝約36字）。
+   表は 4列目から。中央に置く図や一覧（原則の円・業務の地図・進め方の段など）は今のまま。
+   1200px 未満は右半分が 26字ほどに縮むので変えない。スマホは先方も1段組なので変えない。
+   節そのものは格子にしない（図や一覧の多いページで崩れたため）。二段組・表・詳細ページの節だけを揃える。 */
+@media (min-width: 1200px){
+  /* 二段組（代表あいさつ・プロフィール・各ページの導入）：左の一文や写真は 1〜4列目、本文は 7〜12列目 */
+  /* 実務支援の「仕事の進め方」（#approach）の二段組は、site.css でもとから1段（全幅）。触らない */
+  main section:not(:has(> #approach)) > .two{
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: 33.7px !important;
+  }
+  main section:not(:has(> #approach)) > .two > :first-child{ grid-column: 1 / 5 !important; }
+  main section:not(:has(> #approach)) > .two > :last-child{ grid-column: 7 / -1 !important; }
+
+  /* 表（事務所概要・お取引にあたって）とその下の札：4列目から */
+  main section.sec > dl.facts,
+  main section.sec > dl.facts + .btns{
+    margin-left: calc((100% - 11 * 33.7px) / 12 * 3 + 33.7px * 3) !important;
+  }
+
+  /* 詳細ページの節（見出し＋本文 .bd2）：見出しは 1〜6列目、本文は 7〜12列目
+     これまでは見出し x101・幅381、本文 x578・幅690（1行約42字）。
+     表（.tbw）と横に広い比べ（.duo）を持つ本文、図だけの段（.es1 の一文と図）は全幅のまま。 */
+  main section.blk2{
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    column-gap: 33.7px !important;
+    align-items: start;
+  }
+  main section.blk2 > *{ grid-column: 1 / -1; min-width: 0; margin-left: 0 !important; width: auto !important; max-width: none !important; }
+  main section.blk2 > .jh2{ grid-column: 1 / 7; }
+  /* site.css の .blk2.es1 > .bd2（-2 / -1）より強くするため !important */
+  main section.blk2 > .bd2{ grid-column: 7 / -1 !important; }
+  main section.blk2 > .bd2:has(> .tbw, > .duo){ grid-column: 1 / -1 !important; }
+}
