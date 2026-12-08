@@ -104,11 +104,23 @@
     root.setAttribute('data-tone', t); try { localStorage.setItem('mode', t); } catch (e) {}
     all('[data-tone-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tone-btn') === t)); });
   }
+  // 2026-12-08 画面の光の切り替え：新しい光が左上から斜めに、輪郭のやわらかい帯として紙の上を渡る（光は左上から一つ、の決まりに沿う）。
+  // 使えるブラウザーだけ。動きを減らす設定・使えないブラウザーでは今のまま。
+  function rich(to) {
+    if (!document.startViewTransition || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || tone() === to) return false;
+    root.classList.add('lt-vt');
+    var vt = document.startViewTransition(function () { apply(to); meta(); names(); labels(); });
+    vt.ready.then(function () {
+      root.animate({ maskPosition: ['100% 100%', '0% 0%'], webkitMaskPosition: ['100% 100%', '0% 0%'] }, { duration: 1400, easing: 'cubic-bezier(.45, 0, .2, 1)', pseudoElement: '::view-transition-new(root)', fill: 'both' });
+    }).catch(function () {});
+    vt.finished.then(function () { root.classList.remove('lt-vt'); }, function () { root.classList.remove('lt-vt'); });
+    return true;
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-tone-btn], [data-tone-cycle]'); if (!b) return;
-    if (b.hasAttribute('data-tone-btn')) { shift(b.getAttribute('data-tone-btn')); return; }
+    if (b.hasAttribute('data-tone-btn')) { var tb = b.getAttribute('data-tone-btn'); if (rich(tb)) { e.stopPropagation(); return; } shift(tb); return; }
     if (!now()) return;
-    e.stopPropagation(); var to = ORDER[(ORDER.indexOf(tone()) + 1) % 3]; shift(to); apply(to); meta(); names(); labels();
+    e.stopPropagation(); var to = ORDER[(ORDER.indexOf(tone()) + 1) % 3]; if (rich(to)) return; shift(to); apply(to); meta(); names(); labels();
   }, true);
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-tone-btn], [data-tone-cycle]')) { meta(); names(); labels(); } });
 

@@ -10,7 +10,7 @@
   var shadow = wrap && wrap.querySelector('.mc-shadow');
   if (!hand || !card || !hand.animate || !wrap.getAnimations) return;
 
-  var A = 2.0, T = 2.0, TAU = .8, DUR = 3.4, W0 = 2 * Math.PI / T, LATE = 60;
+  var A = 3.5, T = 2.0, TAU = .8, DUR = 3.4, W0 = 2 * Math.PI / T, LATE = 60;
   function theta(t) {
     var w = t > DUR - .4 ? Math.max(0, (DUR - t) / .4) : 1;
     return A * Math.exp(-t / TAU) * (Math.cos(W0 * t) + Math.sin(W0 * t) / (W0 * TAU)) * (w * w * (3 - 2 * w));

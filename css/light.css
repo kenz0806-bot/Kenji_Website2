@@ -60,3 +60,12 @@
 :root:not([data-lt="A"])[data-lt-ui="4"][data-lt-sp="name"] .tcyc .lt-cn{ display: inline; position: relative; font: 500 var(--t1)/1 var(--en); letter-spacing: .08em; color: var(--fg); }
 :root:not([data-lt="A"])[data-lt-ui="4"][data-lt-sp="name"] .tcyc .lt-cn::before{ content: ""; position: absolute; left: -11px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--acc); }}
 @media print{:root[data-lt="C"]:not([data-tone="light"]):not([data-tone="paper"]),:root[data-lt="C"][data-lt-f3="up"]:not([data-tone="light"]):not([data-tone="paper"]){ --bg: #f3eee4; --panel: #e9e2d4; --fg: #26221d; --fg1: rgba(38, 34, 29, .88); --fg2: rgba(38, 34, 29, .7); --fg3: rgba(38, 34, 29, .68); --line: rgba(38, 34, 29, .26); --line2: rgba(38, 34, 29, .11); --gold: #96701c; color-scheme: light; }:root[data-lt="C"][data-acc="shinshu"]:not([data-tone="light"]):not([data-tone="paper"]){ --acc: #922822; }}
+
+/* 2026-12-08 画面の光の切り替え：新しい画面を、左上から右下へ渡る斜めの帯で見せる。帯の縁は画面の対角の約18%でやわらかくぼかす */
+::view-transition-old(root), ::view-transition-new(root){ animation: none; mix-blend-mode: normal; }
+::view-transition-old(root){ z-index: 1; }
+::view-transition-new(root){ z-index: 2;
+  -webkit-mask-image: linear-gradient(135deg, #000 41%, transparent 59%); mask-image: linear-gradient(135deg, #000 41%, transparent 59%);
+  -webkit-mask-size: 300% 300%; mask-size: 300% 300%; -webkit-mask-position: 100% 100%; mask-position: 100% 100%; }
+/* 光が渡っている間は、ページ側の色の移り変わりを止める（新しい画面は生きた画面なので、残った移り変わりが枠のように見えるため） */
+.lt-vt, .lt-vt *, .lt-vt *::before, .lt-vt *::after{ transition: none !important; }
