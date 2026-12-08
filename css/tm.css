@@ -20,3 +20,6 @@
    いまは 1.04 秒で揺れ始め、打ち出しの途中に主役が二つ重なる。句点が出るのは 0.35＋0.12×12＋0.3＝2.09 秒。
    名刺の揺れ（rl-card.js）はこの遅れを読んで同じ時刻に始まる。 */
 .js .hero .hero-r.rv{ transition-delay: 2.1s !important; }
+
+/* 5 動きを減らす設定：開幕の写真が寄る動き（3.6 秒で 1.03 倍→1 倍）だけが、この設定でも残っていた（実測）。止める */
+@media (prefers-reduced-motion: reduce){ .js .hero::before{ transform: none !important; transition: none !important; } }
